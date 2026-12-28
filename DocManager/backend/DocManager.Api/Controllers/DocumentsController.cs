@@ -11,7 +11,8 @@ namespace DocManager.Api.Controllers;
 [ApiController, Route("api/documents"), Authorize]
 public class DocumentsController(AppDbContext db) : ControllerBase
 {
-    private const long MaxFileSize = 20 * 1024 * 1024;
+    private const long MaxFileSize = 5 * 1024 * 1024;   // 5 MB for the public demo
+    private static readonly string[] AllowedExtensions = [".pdf", ".jpg", ".jpeg", ".png", ".doc", ".docx"];
 
     [HttpGet]
     public async Task<List<DocumentDto>> Search([FromQuery] DocumentSearchDto s)
@@ -94,6 +95,8 @@ public class DocumentsController(AppDbContext db) : ControllerBase
     {
         if (!await db.Clients.AnyAsync(c => c.Id == dto.ClientId)) return BadRequest("Choose a client.");
         if (fileRequired && dto.File is null) return BadRequest("Choose a file to upload.");
+        if (dto.File is not null && !AllowedExtensions.Contains(Path.GetExtension(dto.File.FileName).ToLowerInvariant()))
+            return BadRequest("Only PDF, image and Word files are allowed.");
         if (dto.File is { Length: > MaxFileSize }) return BadRequest("File is larger than 20 MB.");
         return null;
     }
