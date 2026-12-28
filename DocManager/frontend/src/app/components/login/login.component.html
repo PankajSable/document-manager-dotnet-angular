@@ -19,6 +19,7 @@
         <div class="mb-3"><label class="form-label">Password</label>
           <input class="form-control" type="password" name="password" [(ngModel)]="password" required></div>
         @if (error()) { <div class="alert alert-danger py-2 small">{{ error() }}</div> }
+        <div class="alert alert-info small">Demo site. Sign in with <b>demo</b> / <b>your demo password</b>. Please don't upload real documents.</div>
         <button class="btn btn-brand w-100 py-2" [disabled]="busy()">{{ busy() ? 'Signing in…' : 'Sign in' }}</button>
       </form>
     </div>
